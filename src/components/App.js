@@ -139,84 +139,74 @@ const states = [{
 
 
 
-
-
 function App() {
-	const [city,setCity]=useState([]);
-	const [landmark,setLandmark]=useState([]);
-	const [des,setDes]=useState(null);
+    const [stateIndex, setStateIndex] = useState(0);
+    const [cityIndex, setCityIndex] = useState(0);
+    const [landmarkIndex, setLandmarkIndex] = useState(0);
 
-	const [stateDes, setStateDes] = useState("");
-const [cityDes, setCityDes] = useState("");
-const [landmarkDes, setLandmarkDes] = useState("");
+    const selectedState = states[stateIndex];
+    const selectedCity = selectedState.city[cityIndex];
+    const selectedLandmark = selectedCity.landmarks[landmarkIndex];
 
-	function handleState(e) {
-		// setCurrState(e.target.value.city)
-		const res = states.find(ele => ele.name === e.target.value);
-		setCity(res?.city || [])
-		setLandmark([]);
-		setDes(null);
+    function handleState(e) {
+        setStateIndex(Number(e.target.value));
+        setCityIndex(0);
+        setLandmarkIndex(0);
+    }
 
-		setStateDes(res?.description || "");
-		setCityDes("");
-		setLandmarkDes("");
-	}
+    function handleCity(e) {
+        setCityIndex(Number(e.target.value));
+        setLandmarkIndex(0);
+    }
 
-	function handleCity(e) {
-		const res = city.find(ele => ele.name === e.target.value);
-		setLandmark(res?.landmarks || []);
-		setDes(null);
+    function handleLandmark(e) {
+        setLandmarkIndex(Number(e.target.value));
+    }
 
-		setCityDes(res?.description || "");
-		setLandmarkDes("");
-	}
+    return (
+        <div id="main">
+            <label htmlFor="state">Select State</label>
 
-	function handleLandmark(e){
-		const res=landmark.find(land=>land.name===e.target.value)
-		setDes(res?.description);
-		setLandmarkDes(res?.description || "");
-	}
-	return (
-		<div id="main">
-			<label htmlFor="state">Select the state </label>
-			<select id="state" onChange={handleState}>
-				{
-					states.map((ele, index) => (
-						<option key={index} value={ele.name}>{ele.name}</option>
-					))
-				}
-			</select>
-			<label htmlFor="city">Select the city </label>
-			<select id="city" onChange={handleCity}>
-				<option value="">Select city</option>
-				{
-					city?.map((city, index) => (
-						<option key={index}>{city.name}</option>
-					))
-				}
-			</select>
-			<label htmlFor="landmark">Select the landmarks </label>
-			<select id="landmark" onChange={handleLandmark}>
-				<option value="">Select city</option>
-				{
-					landmark?.map((city, index) => (
-						<option key={index}>{city.name}</option>
-					))
-				}
-			</select>
+            <select id="state" value={stateIndex} onChange={handleState}>
+                {states.map((ele, index) => (
+                    <option key={index} value={index}>
+                        {ele.name}
+                    </option>
+                ))}
+            </select>
 
+            <label htmlFor="city">Select City</label>
 
-			<div>
-				<h3>Information</h3>
-				<p>{stateDes}</p>
-				<p>{cityDes}</p>
-				<p>{landmarkDes}</p>
-			</div>
+            <select id="city" value={cityIndex} onChange={handleCity}>
+                {selectedState.city.map((ele, index) => (
+                    <option key={index} value={index}>
+                        {ele.name}
+                    </option>
+                ))}
+            </select>
 
+            <label htmlFor="landmark">Select Landmark</label>
 
-		</div>
-	);
+            <select id="landmark" value={landmarkIndex} onChange={handleLandmark}>
+                {selectedCity.landmarks.map((ele, index) => (
+                    <option key={index} value={index}>
+                        {ele.name}
+                    </option>
+                ))}
+            </select>
+
+            <div id="state-name">{selectedState.name}</div>
+            <div id="state-description">{selectedState.description}</div>
+
+            <div id="city-name">{selectedCity.name}</div>
+            <div id="city-description">{selectedCity.description}</div>
+
+            <div id="landmark-name">{selectedLandmark.name}</div>
+            <div id="landmark-description">
+                {selectedLandmark.description}
+            </div>
+        </div>
+    );
 }
-
 
 export default App;
